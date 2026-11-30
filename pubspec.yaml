@@ -1,7 +1,15 @@
 name: stt_unlimited
-description: "A new Flutter project."
+description: "High-performance on-device continuous streaming speech-to-text for Flutter powered by Sherpa-ONNX, overcoming standard mobile OS 30-second timeouts."
 version: 0.0.1
-homepage:
+homepage: https://github.com/Sandeep-Kumar-Thakur/stt_unlimited
+repository: https://github.com/Sandeep-Kumar-Thakur/stt_unlimited
+issue_tracker: https://github.com/Sandeep-Kumar-Thakur/stt_unlimited/issues
+topics:
+  - speech-to-text
+  - stt
+  - offline
+  - voice
+  - sherpa-onnx
 
 environment:
   sdk: ^3.12.2
