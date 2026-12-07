@@ -18,6 +18,7 @@ class SttModelPreset {
     this.joinerFile = '',
     this.modelFile = '',
     this.modelType = 'zipformer2',
+    this.decodingMethod = 'modified_beam_search',
     this.tokensUrl,
   });
 
@@ -31,6 +32,7 @@ class SttModelPreset {
   final String joinerFile;
   final String modelFile;
   final String modelType;
+  final String decodingMethod;
   final String? tokensUrl;
 
   List<String> get allFiles => [
@@ -55,10 +57,11 @@ class SttModelManager {
       baseUrl:
           'https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-en-2023-06-26/resolve/main/',
       tokensFile: 'tokens.txt',
-      encoderFile: 'encoder.int8.onnx',
-      decoderFile: 'decoder-epoch-99-avg-1.onnx',
-      joinerFile: 'joiner.int8.onnx',
+      encoderFile: 'encoder-epoch-99-avg-1-chunk-16-left-128.int8.onnx',
+      decoderFile: 'decoder-epoch-99-avg-1-chunk-16-left-128.int8.onnx',
+      joinerFile: 'joiner-epoch-99-avg-1-chunk-16-left-128.int8.onnx',
       modelType: 'zipformer2',
+      decodingMethod: 'modified_beam_search',
     ),
     SttLanguage.hindi: const SttModelPreset(
       language: SttLanguage.hindi,
@@ -71,6 +74,7 @@ class SttModelManager {
           'https://huggingface.co/parismitaglobalsolutions/indicconformer-sherpa-onnx/resolve/main/tokens.txt',
       modelFile: 'model.int8.onnx',
       modelType: 'nemo_ctc',
+      decodingMethod: 'greedy_search',
     ),
     SttLanguage.punjabi: const SttModelPreset(
       language: SttLanguage.punjabi,
@@ -83,6 +87,7 @@ class SttModelManager {
           'https://huggingface.co/parismitaglobalsolutions/indicconformer-sherpa-onnx/resolve/main/tokens.txt',
       modelFile: 'model.int8.onnx',
       modelType: 'nemo_ctc',
+      decodingMethod: 'greedy_search',
     ),
   };
 
@@ -187,6 +192,7 @@ class SttModelManager {
       modelType: preset.modelType,
       language: language,
       numThreads: numThreads,
+      decodingMethod: preset.decodingMethod,
       endpoint: endpoint,
     );
   }
@@ -212,6 +218,7 @@ class SttModelManager {
       modelType: preset.modelType,
       language: language,
       numThreads: numThreads,
+      decodingMethod: preset.decodingMethod,
       endpoint: endpoint,
     );
   }

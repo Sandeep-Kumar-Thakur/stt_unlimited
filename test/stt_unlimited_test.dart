@@ -6,10 +6,16 @@ import 'package:stt_unlimited/stt_unlimited.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const channel = MethodChannel('plugins.flutter.io/path_provider');
+  const pathChannel = MethodChannel('plugins.flutter.io/path_provider');
   TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-      .setMockMethodCallHandler(channel, (methodCall) async {
+      .setMockMethodCallHandler(pathChannel, (methodCall) async {
     return Directory.systemTemp.path;
+  });
+
+  const recordChannel = MethodChannel('com.llfbandit.record/messages');
+  TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+      .setMockMethodCallHandler(recordChannel, (methodCall) async {
+    return null;
   });
 
   group('AudioProcessor Tests', () {
@@ -42,13 +48,20 @@ void main() {
   });
 
   group('SttModelConfig & Endpointing Tests', () {
-    test('SttModelConfig serialization and deserialization', () {
+    test('SttModelConfig defaults and serialization/deserialization', () {
+      const defaultEndpoint = SttEndpointConfig();
+      expect(defaultEndpoint.rule1MinTrailingSilence, 2.4);
+      expect(defaultEndpoint.rule2MinTrailingSilence, 1.6);
+      expect(defaultEndpoint.rule3MinUtteranceLength, 20.0);
+
       const config = SttModelConfig(
         tokensPath: '/test/tokens.txt',
         encoderPath: '/test/encoder.onnx',
         decoderPath: '/test/decoder.onnx',
         joinerPath: '/test/joiner.onnx',
         language: SttLanguage.english,
+        decodingMethod: 'modified_beam_search',
+        maxActivePaths: 6,
         endpoint: SttEndpointConfig(
           rule1MinTrailingSilence: 2.0,
           rule2MinTrailingSilence: 0.8,
@@ -62,6 +75,8 @@ void main() {
       expect(parsed.tokensPath, '/test/tokens.txt');
       expect(parsed.encoderPath, '/test/encoder.onnx');
       expect(parsed.language, SttLanguage.english);
+      expect(parsed.decodingMethod, 'modified_beam_search');
+      expect(parsed.maxActivePaths, 6);
       expect(parsed.endpoint.rule1MinTrailingSilence, 2.0);
       expect(parsed.endpoint.rule2MinTrailingSilence, 0.8);
       expect(parsed.endpoint.rule3MinUtteranceLength, 15.0);
@@ -86,17 +101,32 @@ void main() {
 
       final english = SttModelManager.presets[SttLanguage.english]!;
       expect(english.tokensFile, 'tokens.txt');
+      expect(
+        english.encoderFile,
+        'encoder-epoch-99-avg-1-chunk-16-left-128.int8.onnx',
+      );
+      expect(
+        english.decoderFile,
+        'decoder-epoch-99-avg-1-chunk-16-left-128.int8.onnx',
+      );
+      expect(
+        english.joinerFile,
+        'joiner-epoch-99-avg-1-chunk-16-left-128.int8.onnx',
+      );
+      expect(english.decodingMethod, 'modified_beam_search');
       expect(english.allFiles.length, 4);
 
       final hindi = SttModelManager.presets[SttLanguage.hindi]!;
       expect(hindi.tokensFile, 'tokens.txt');
       expect(hindi.modelFile, 'model.int8.onnx');
       expect(hindi.modelType, 'nemo_ctc');
+      expect(hindi.decodingMethod, 'greedy_search');
 
       final punjabi = SttModelManager.presets[SttLanguage.punjabi]!;
       expect(punjabi.tokensFile, 'tokens.txt');
       expect(punjabi.modelFile, 'model.int8.onnx');
       expect(punjabi.modelType, 'nemo_ctc');
+      expect(punjabi.decodingMethod, 'greedy_search');
     });
 
     test('fromPackageAssets throws StateError for optional un-downloaded models', () async {

@@ -242,12 +242,17 @@ class SttWorkerIsolate {
           }
 
           final ep = currentConfig!.endpoint;
+          final decodingMethod = currentConfig!.modelPath.isNotEmpty
+              ? 'greedy_search'
+              : currentConfig!.decodingMethod;
           final recognizerConfig = sherpa.OnlineRecognizerConfig(
             feat: sherpa.FeatureConfig(
               sampleRate: currentConfig!.sampleRate,
               featureDim: currentConfig!.featureDim,
             ),
             model: modelConfig,
+            decodingMethod: decodingMethod,
+            maxActivePaths: currentConfig!.maxActivePaths,
             enableEndpoint: ep.enableEndpoint,
             rule1MinTrailingSilence: ep.rule1MinTrailingSilence,
             rule2MinTrailingSilence: ep.rule2MinTrailingSilence,

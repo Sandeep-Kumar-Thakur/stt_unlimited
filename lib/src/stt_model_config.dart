@@ -19,7 +19,7 @@ class SttEndpointConfig {
   const SttEndpointConfig({
     this.enableEndpoint = true,
     this.rule1MinTrailingSilence = 2.4,
-    this.rule2MinTrailingSilence = 1.0,
+    this.rule2MinTrailingSilence = 1.6,
     this.rule3MinUtteranceLength = 20.0,
   });
 
@@ -49,7 +49,7 @@ class SttEndpointConfig {
         rule1MinTrailingSilence:
             (json['rule1MinTrailingSilence'] as num?)?.toDouble() ?? 2.4,
         rule2MinTrailingSilence:
-            (json['rule2MinTrailingSilence'] as num?)?.toDouble() ?? 1.0,
+            (json['rule2MinTrailingSilence'] as num?)?.toDouble() ?? 1.6,
         rule3MinUtteranceLength:
             (json['rule3MinUtteranceLength'] as num?)?.toDouble() ?? 20.0,
       );
@@ -69,6 +69,8 @@ class SttModelConfig {
     this.provider = 'cpu',
     this.sampleRate = 16000,
     this.featureDim = 80,
+    this.decodingMethod = 'modified_beam_search',
+    this.maxActivePaths = 4,
     this.endpoint = const SttEndpointConfig(),
   });
 
@@ -105,6 +107,12 @@ class SttModelConfig {
   /// Acoustic feature dimension (usually 80 for fbank).
   final int featureDim;
 
+  /// Decoding algorithm for transducer models ('modified_beam_search' or 'greedy_search').
+  final String decodingMethod;
+
+  /// Beam width used when [decodingMethod] is `'modified_beam_search'`.
+  final int maxActivePaths;
+
   /// Endpointing rules for continuous speech.
   final SttEndpointConfig endpoint;
 
@@ -123,6 +131,8 @@ class SttModelConfig {
   static Future<SttModelConfig> fromPackageAssets({
     required SttLanguage language,
     int numThreads = 2,
+    String decodingMethod = 'modified_beam_search',
+    int maxActivePaths = 4,
     SttEndpointConfig endpoint = const SttEndpointConfig(),
   }) async {
     if (kIsWeb) {
@@ -141,6 +151,8 @@ class SttModelConfig {
           modelType: 'zipformer2',
           language: SttLanguage.english,
           numThreads: numThreads,
+          decodingMethod: decodingMethod,
+          maxActivePaths: maxActivePaths,
           endpoint: endpoint,
         );
       case SttLanguage.hindi:
@@ -174,6 +186,8 @@ class SttModelConfig {
     required SttLanguage language,
     void Function(double progress, String currentFile)? onProgress,
     int numThreads = 2,
+    String decodingMethod = 'modified_beam_search',
+    int maxActivePaths = 4,
     SttEndpointConfig endpoint = const SttEndpointConfig(),
   }) async {
     if (kIsWeb) {
@@ -186,6 +200,8 @@ class SttModelConfig {
       return fromPackageAssets(
         language: language,
         numThreads: numThreads,
+        decodingMethod: decodingMethod,
+        maxActivePaths: maxActivePaths,
         endpoint: endpoint,
       );
     }
@@ -215,6 +231,8 @@ class SttModelConfig {
     String modelType = 'zipformer2',
     SttLanguage language = SttLanguage.custom,
     int numThreads = 2,
+    String decodingMethod = 'modified_beam_search',
+    int maxActivePaths = 4,
     SttEndpointConfig endpoint = const SttEndpointConfig(),
   }) async {
     if (kIsWeb) {
@@ -265,6 +283,8 @@ class SttModelConfig {
       modelType: modelType,
       language: language,
       numThreads: numThreads,
+      decodingMethod: decodingMethod,
+      maxActivePaths: maxActivePaths,
       endpoint: endpoint,
     );
   }
@@ -281,6 +301,8 @@ class SttModelConfig {
         'provider': provider,
         'sampleRate': sampleRate,
         'featureDim': featureDim,
+        'decodingMethod': decodingMethod,
+        'maxActivePaths': maxActivePaths,
         'endpoint': endpoint.toJson(),
       };
 
@@ -299,6 +321,9 @@ class SttModelConfig {
         provider: json['provider'] as String? ?? 'cpu',
         sampleRate: json['sampleRate'] as int? ?? 16000,
         featureDim: json['featureDim'] as int? ?? 80,
+        decodingMethod:
+            json['decodingMethod'] as String? ?? 'modified_beam_search',
+        maxActivePaths: json['maxActivePaths'] as int? ?? 4,
         endpoint: SttEndpointConfig.fromJson(
             json['endpoint'] as Map<String, dynamic>? ?? const {}),
       );

@@ -109,8 +109,15 @@ class SttUnlimitedController {
   /// Feeds 16kHz raw PCM audio chunks continuously to the Sherpa-ONNX background isolate.
   /// Utterance boundaries (silence pauses) automatically finalize phrases and reset stream buffers,
   /// guaranteeing flat memory usage and no time caps (can run indefinitely).
+  ///
+  /// [autoGain], [echoCancel], and [noiseSuppress] default to `false` so raw,
+  /// undistorted PCM audio reaches the neural acoustic model. Enable them only if
+  /// testing in far-field or noisy environments where OS DSP improves clarity.
   Future<void> startListening({
     bool autoRequestPermission = true,
+    bool autoGain = false,
+    bool echoCancel = false,
+    bool noiseSuppress = false,
   }) async {
     if (_status == SttStatus.listening) return;
 
@@ -130,13 +137,13 @@ class SttUnlimitedController {
 
     _setStatus(SttStatus.listening);
 
-    const recordConfig = RecordConfig(
+    final recordConfig = RecordConfig(
       encoder: AudioEncoder.pcm16bits,
       sampleRate: 16000,
       numChannels: 1,
-      autoGain: true,
-      echoCancel: true,
-      noiseSuppress: true,
+      autoGain: autoGain,
+      echoCancel: echoCancel,
+      noiseSuppress: noiseSuppress,
     );
 
     final audioStream = await _recorder.startStream(recordConfig);

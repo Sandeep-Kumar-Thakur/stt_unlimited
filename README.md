@@ -43,7 +43,7 @@ Overcomes the **30-second / 1-minute hard timeout limit** imposed by standard mo
 
 | Language | Distribution | Architecture | Files / Size |
 | :--- | :--- | :--- | :--- |
-| **English** (`SttLanguage.english`) | **Bundled in Assets** (Zero-setup) | Streaming Zipformer 20M (Transducer, int8) | `tokens.txt`, `encoder...`, `decoder...`, `joiner...` (~43 MB total) |
+| **English** (`SttLanguage.english`) | **Bundled in Assets** (Zero-setup) | Streaming Zipformer (`chunk-16-left-128`, int8) | `tokens.txt`, `encoder.int8.onnx`, `decoder.int8.onnx`, `joiner.int8.onnx` (~73 MB total) |
 | **Hindi** (`SttLanguage.hindi`) | **Optional On-Demand** (Downloadable) | Indic Conformer (NeMo CTC, int8) | `tokens.txt`, `model.int8.onnx` (~131 MB) |
 | **Punjabi** (`SttLanguage.punjabi`) | **Optional On-Demand** (Downloadable) | Indic Conformer Gurmukhi (NeMo CTC, int8) | `tokens.txt`, `model.int8.onnx` (~188 MB) |
 
@@ -283,7 +283,7 @@ class _SpeechScreenState extends State<SpeechScreen> {
 | :--- | :--- |
 | `SttUnlimited.instance` | Default singleton instance of `SttUnlimitedController`. Automatically re-creates if previously disposed. |
 | `initialize(SttModelConfig)` | Spawns background worker isolate and loads the ONNX acoustic model. |
-| `startListening({autoRequestPermission})` | Starts continuous 16kHz PCM capture and streaming ASR. |
+| `startListening({autoRequestPermission, autoGain, echoCancel, noiseSuppress})` | Starts continuous 16kHz PCM capture and streaming ASR (hardware DSP flags default to `false` for raw PCM clarity). |
 | `pause()` / `resume()` | Temporarily pauses or resumes mic capture. |
 | `stopListening()` | Stops recording, flushes trailing speech, and returns the full transcript. |
 | `clearTranscript()` | Resets the cumulative transcript and active stream state. |
@@ -306,7 +306,7 @@ class _SpeechScreenState extends State<SpeechScreen> {
 | :--- | :--- | :--- |
 | `enableEndpoint` | `true` | Enables automatic utterance boundary detection. |
 | `rule1MinTrailingSilence` | `2.4s` | Silence duration required to finalize after a short utterance. |
-| `rule2MinTrailingSilence` | `1.0s` | Silence duration required to finalize after a longer utterance. |
+| `rule2MinTrailingSilence` | `1.6s` | Silence duration required to finalize after a longer utterance. |
 | `rule3MinUtteranceLength` | `20.0s` | Maximum utterance duration before forcing segment finalization. |
 
 ---
