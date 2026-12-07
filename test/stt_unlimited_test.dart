@@ -71,9 +71,9 @@ void main() {
   group('SttModelPresets & Assets Tests', () {
     test('Bundled English package model assets exist on disk', () {
       expect(File('assets/models/en/tokens.txt').existsSync(), isTrue);
-      expect(File('assets/models/en/encoder-epoch-99-avg-1.int8.onnx').existsSync(), isTrue);
-      expect(File('assets/models/en/decoder-epoch-99-avg-1.int8.onnx').existsSync(), isTrue);
-      expect(File('assets/models/en/joiner-epoch-99-avg-1.int8.onnx').existsSync(), isTrue);
+      expect(File('assets/models/en/encoder.int8.onnx').existsSync(), isTrue);
+      expect(File('assets/models/en/decoder.int8.onnx').existsSync(), isTrue);
+      expect(File('assets/models/en/joiner.int8.onnx').existsSync(), isTrue);
 
       expect(File('assets/models/hi/tokens.txt').existsSync(), isTrue);
       expect(File('assets/models/pa/tokens.txt').existsSync(), isTrue);

@@ -135,9 +135,9 @@ class SttModelConfig {
       case SttLanguage.english:
         return fromAssets(
           tokensAsset: 'assets/models/en/tokens.txt',
-          encoderAsset: 'assets/models/en/encoder-epoch-99-avg-1.int8.onnx',
-          decoderAsset: 'assets/models/en/decoder-epoch-99-avg-1.int8.onnx',
-          joinerAsset: 'assets/models/en/joiner-epoch-99-avg-1.int8.onnx',
+          encoderAsset: 'assets/models/en/encoder.int8.onnx',
+          decoderAsset: 'assets/models/en/decoder.int8.onnx',
+          joinerAsset: 'assets/models/en/joiner.int8.onnx',
           modelType: 'zipformer2',
           language: SttLanguage.english,
           numThreads: numThreads,

@@ -55,9 +55,9 @@ class SttModelManager {
       baseUrl:
           'https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-en-2023-06-26/resolve/main/',
       tokensFile: 'tokens.txt',
-      encoderFile: 'encoder-epoch-99-avg-1.int8.onnx',
+      encoderFile: 'encoder.int8.onnx',
       decoderFile: 'decoder-epoch-99-avg-1.onnx',
-      joinerFile: 'joiner-epoch-99-avg-1.int8.onnx',
+      joinerFile: 'joiner.int8.onnx',
       modelType: 'zipformer2',
     ),
     SttLanguage.hindi: const SttModelPreset(
